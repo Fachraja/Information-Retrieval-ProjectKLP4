@@ -1,0 +1,12 @@
+requests
+beautifulsoup4
+lxml
+Sastrawi
+tqdm
+scikit-learn
+pandas
+numpy
+matplotlib
+ipywidgets
+jupyter
+# PyLucene tidak dipasang lewat pip: bangun dari source (WSL) atau pakai image Docker PyLucene

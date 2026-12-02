@@ -1,0 +1,78 @@
+{
+  "uji_sanity_similarity": 0.978,
+  "tertangkap": true,
+  "similarity_maks_antar_unik": 0.4947,
+  "ambang": 0.95,
+  "top10_pasangan_paling_mirip": [
+    {
+      "similarity": 0.4947,
+      "judul_a": "Ayam Betutu Komplit",
+      "url_a": "https://cookpad.com/id/resep/26485636",
+      "judul_b": "Ayam Betutu Komplit",
+      "url_b": "https://cookpad.com/id/resep/26448271"
+    },
+    {
+      "similarity": 0.3966,
+      "judul_a": "Sup Conro",
+      "url_a": "https://cookpad.com/id/resep/24800431",
+      "judul_b": "Sup Konro",
+      "url_b": "https://cookpad.com/id/resep/24797702"
+    },
+    {
+      "similarity": 0.3748,
+      "judul_a": "Sate Padang",
+      "url_a": "https://cookpad.com/id/resep/25875334",
+      "judul_b": "Resep Sate Padang Pariaman Sumatera Barat",
+      "url_b": "https://cookpad.com/id/resep/25557068"
+    },
+    {
+      "similarity": 0.3552,
+      "judul_a": "Soto Betawi",
+      "url_a": "https://cookpad.com/id/resep/26518469",
+      "judul_b": "Soto Betawi Kuah Creamer",
+      "url_b": "https://cookpad.com/id/resep/26515024"
+    },
+    {
+      "similarity": 0.3451,
+      "judul_a": "Lemper bakar Ayam Opor",
+      "url_a": "https://cookpad.com/id/resep/26698708",
+      "judul_b": "Ayam Suwir Bumbu Opor",
+      "url_b": "https://cookpad.com/id/resep/26695948"
+    },
+    {
+      "similarity": 0.3344,
+      "judul_a": "Ayam Betutu",
+      "url_a": "https://cookpad.com/id/resep/25019077",
+      "judul_b": "Ayam Betutu",
+      "url_b": "https://cookpad.com/id/resep/25213972"
+    },
+    {
+      "similarity": 0.3244,
+      "judul_a": "Coto Makassar",
+      "url_a": "https://cookpad.com/id/resep/26514720",
+      "judul_b": "Coto Ayam",
+      "url_b": "https://cookpad.com/id/resep/26474362"
+    },
+    {
+      "similarity": 0.2912,
+      "judul_a": "Empek Empek Dos",
+      "url_a": "https://cookpad.com/id/resep/26806632",
+      "judul_b": "Empek empek krispi dos",
+      "url_b": "https://cookpad.com/id/resep/26806598"
+    },
+    {
+      "similarity": 0.2882,
+      "judul_a": "Pempek Telur Kecil",
+      "url_a": "https://cookpad.com/id/resep/26833192",
+      "judul_b": "Pempek Adaan",
+      "url_b": "https://cookpad.com/id/resep/26826952"
+    },
+    {
+      "similarity": 0.2532,
+      "judul_a": "⚘️Pepes Tempoyak Ikan Patin⚘️",
+      "url_a": "https://cookpad.com/id/resep/26609733",
+      "judul_b": "266. Pepes Patin Tempoyak",
+      "url_b": "https://cookpad.com/id/resep/26595903"
+    }
+  ]
+}

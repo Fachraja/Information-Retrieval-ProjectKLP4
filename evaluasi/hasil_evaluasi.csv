@@ -1,0 +1,5 @@
+﻿Konfigurasi,P@10,Recall,F1,MAP
+BM25 + custom,0.5333,0.7111,0.5925,0.6202
+LM Dirichlet + custom,0.4667,0.5667,0.5078,0.5013
+BM25 + StandardAnalyzer (baseline),0.5667,0.8222,0.6437,0.7728
+BM25 + custom + sinonim,0.5333,0.7111,0.5925,0.6202

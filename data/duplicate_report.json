@@ -1,0 +1,18 @@
+{
+  "dibuat": "2026-11-27T13:59:29",
+  "metode": {
+    "1_url": "URL dinormalisasi (hapus www, query, trailing slash) lalu dibandingkan persis",
+    "2_hash": "MD5 dari teks isi (huruf kecil, hanya alfanumerik)",
+    "3_near_duplicate": "cosine similarity TF-IDF (unigram+bigram, sublinear tf) pada teks bersih; duplikat jika > 0.95"
+  },
+  "ringkasan": {
+    "jumlah_hasil_crawling": 476,
+    "dibuang_url_sama": 0,
+    "dibuang_isi_identik": 0,
+    "dibuang_near_duplicate": 0,
+    "jumlah_dokumen_unik": 476,
+    "similarity_maks_antar_dokumen_unik": 0.4947,
+    "judul_kembar_tidak_dibuang": 29
+  },
+  "pasangan_duplikat": []
+}
