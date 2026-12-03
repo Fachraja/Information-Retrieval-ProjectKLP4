@@ -1,207 +1,220 @@
 # Search Engine Resep Masakan Nusantara
 
-UAS Praktikum Penelusuran Informasi, Universitas Syiah Kuala.
+Project UAS Praktikum Penelusuran Informasi – Universitas Syiah Kuala.
 
-**Anggota kelompok**
+Aplikasi ini merupakan mesin pencari resep masakan Nusantara yang dibangun menggunakan Python, Streamlit, dan Apache Lucene (PyLucene). Sistem memungkinkan pengguna mencari resep berdasarkan kata kunci, membandingkan metode retrieval, menggunakan query expansion, serta mencoba relevance feedback.
+
+## Anggota Kelompok
 
 | Nama | NPM |
 |---|---|
-| (Muhammad Sidqi Hanif) | (240810701096) |
-| (Muhammad Hafidz) | (240810701052) |
-| (Fachraja Ramadhan Sukma) | (2408107010105) |
-| (Ahmad Zikri Pasya) | (2408107010103) |
+| Muhammad Sidqi Hanif | 240810701096 |
+| Muhammad Hafidz | 240810701052 |
+| Fachraja Ramadhan Sukma | 2408107010105 |
+| Ahmad Zikri Pasya | 2408107010103 |
 
-## Deskripsi
+## 1. Deskripsi Proyek
 
-Mesin pencari untuk resep masakan Nusantara. Korpus dikumpulkan sendiri dengan crawling dari Cookpad dan Resepkoki (719 resep unik, syarat minimal 500). Dokumen diproses dengan pipeline preprocessing buatan sendiri (pembersihan takaran, stopword domain resep, stemming Sastrawi), diindeks dengan Apache Lucene (PyLucene), lalu dua model retrieval dibandingkan: **BM25** dan **LM Dirichlet**, dengan baseline BM25 + StandardAnalyzer.
+Search Engine Resep Masakan Nusantara dibuat untuk membantu pengguna menemukan resep berdasarkan kata kunci yang dimasukkan.
 
-Fitur: custom preprocessing, indexing dan posting list, query expansion dengan kamus sinonim (20 kelompok), relevance feedback Rocchio, evaluasi (P@10, Recall, F1, MAP), dan antarmuka pencarian.
+Korpus dikumpulkan melalui proses crawling dari situs resep, kemudian dilakukan preprocessing, pengecekan duplikasi, indexing, dan pencarian menggunakan Apache Lucene.
 
-Seluruh pekerjaan ada di satu notebook: `UAS_Search_Engine_Resep_Nusantara.ipynb`.
+**Jumlah korpus saat ini: 476 resep unik.**
 
-## Isi repositori
+Jumlah tersebut merupakan hasil data yang tersedia saat ini dan belum mencapai target minimal 500 dokumen.
 
+## 2. Teknologi yang Digunakan
+
+- Python
+- Streamlit
+- Apache Lucene melalui PyLucene
+- Pandas dan NumPy
+- Scikit-learn
+- Sastrawi
+- BeautifulSoup
+- Docker
+
+## 3. Fitur Aplikasi
+
+1. **Pencarian Resep**  
+   Pengguna dapat memasukkan kata kunci untuk menemukan resep yang sesuai.
+
+2. **BM25 Custom Preprocessing**  
+   Menggunakan BM25 dengan preprocessing yang dibuat sendiri.
+
+3. **LM Dirichlet**  
+   Menggunakan model Language Model dengan smoothing Dirichlet.
+
+4. **BM25 Baseline**  
+   Digunakan sebagai pembanding dengan StandardAnalyzer.
+
+5. **Query Expansion**  
+   Memperluas kata pencarian menggunakan kelompok sinonim.
+
+6. **Relevance Feedback Rocchio**  
+   Pengguna dapat menandai hasil relevan dan tidak relevan untuk memperbaiki pencarian berikutnya.
+
+7. **Perbandingan Metode**  
+   Menampilkan hasil pencarian dari tiga konfigurasi retrieval.
+
+8. **Evaluasi**  
+   Menampilkan hasil evaluasi yang tersimpan dalam file CSV dan grafik.
+
+## 4. Alur Sistem
+
+1. Crawling data resep dari situs sumber.
+2. Mengumpulkan judul, deskripsi, bahan, langkah memasak, dan informasi sumber.
+3. Melakukan pengecekan duplikasi.
+4. Melakukan preprocessing teks.
+5. Membuat indeks menggunakan Apache Lucene.
+6. Memproses query pengguna dengan preprocessing yang sama.
+7. Melakukan pencarian menggunakan model retrieval.
+8. Menampilkan hasil pencarian berdasarkan skor relevansi.
+
+## 5. Preprocessing
+
+Tahapan preprocessing yang digunakan meliputi:
+
+- Cleaning: menghapus HTML, URL, emoji, angka, dan informasi takaran yang tidak diperlukan.
+- Case folding: mengubah teks menjadi huruf kecil.
+- Tokenization: memecah teks menjadi token.
+- Stopword removal: menghapus kata umum dan stopword khusus resep.
+- Stemming: mengubah kata menjadi bentuk dasarnya menggunakan Sastrawi.
+
+Preprocessing diterapkan pada dokumen dan query agar proses pencarian menggunakan bentuk token yang konsisten.
+
+## 6. Metode Information Retrieval
+
+### BM25
+
+Menggunakan parameter:
+- k1 = 1.2
+- b = 0.75
+
+### Language Model Dirichlet
+
+Menggunakan parameter:
+- μ (mu) = 250
+
+### BM25 Baseline
+
+Menggunakan BM25 dengan StandardAnalyzer sebagai pembanding terhadap preprocessing custom.
+
+### Query Expansion
+
+Menggunakan kamus sinonim yang terdiri dari 20 kelompok untuk memperluas kata pencarian.
+
+### Rocchio Relevance Feedback
+
+Menggunakan pendekatan relevance feedback dengan parameter:
+- Alpha = 1.0
+- Beta = 0.75
+- Gamma = 0.15
+
+## 7. Struktur Repository
+
+```text
+Information-Retrieval-ProjectKLP4/
+│
+├── data/
+│   ├── korpus_mentah.json
+│   ├── korpus_bersih.json
+│   └── file laporan pengecekan duplikasi
+│
+├── evaluasi/
+│   ├── query_uji.json
+│   ├── qrels_form.csv
+│   ├── hasil_evaluasi.csv
+│   └── grafik_evaluasi.png
+│
+├── index/
+│
+├── UAS_Kelompok4_Praktikum PI_A.ipynb
+├── app.py
+├── mesin_lucene.py
+├── preprocess.py
+├── Dockerfile
+├── requirements.txt
+└── README.md
 ```
-UAS_Search_Engine_Resep_Nusantara.ipynb   notebook utama (bagian 1 sampai 16)
-README.md
-requirements.txt                          dibuat otomatis oleh notebook (bagian 16)
-preprocess.py                             dibuat otomatis oleh notebook (bagian 6)
-data/
-  korpus_mentah.json                      korpus mentah (judul, isi, URL, sumber)
-  korpus_bersih.json                      korpus hasil preprocessing
-  duplicate_report.json / .csv            laporan duplicate checking
-  duplicate_bukti_tambahan.json           uji sanity dan 10 pasangan paling mirip
-  duplicate_top_pairs.csv
-index/                                    indeks Lucene (custom dan baseline), dibuat ulang oleh notebook
-evaluasi/
-  query_uji.json                          10 query uji
-  qrels_form.csv                          form penilaian relevansi (diisi manual)
-  hasil_evaluasi.csv                      tabel perbandingan
-  grafik_evaluasi.png
-```
 
-Folder `index/` bisa dibuat ulang kapan saja dari `data/`, jadi tidak perlu di-commit ke GitHub.
+Folder indeks dapat dibuat kembali melalui proses indexing. File data dan evaluasi digunakan sesuai ketersediaannya di repository.
 
-## Peta isi notebook
+## 8. Cara Menjalankan Aplikasi
 
-| Bagian | Isi | Butuh PyLucene |
-|---|---|---|
-| 1 sampai 5 | Konfigurasi, crawling Cookpad dan Resepkoki | Tidak |
-| 6 | Preprocessing (`preprocess.py`) | Tidak |
-| 7 | Duplicate checking dan buktinya | Tidak |
-| 8 | Simpan korpus mentah dan bersih | Tidak |
-| 9 sampai 12 | Indexing Lucene, kelas `Mesin`, dua model, baseline, posting list | **Ya** |
-| 13 | Query expansion dan Rocchio | **Ya** |
-| 14 | Evaluasi (ada langkah manual) | **Ya** |
-| 15 | Antarmuka pencarian | **Ya** |
-| 16 | Cek deliverable dan `requirements.txt` | Tidak |
+### Persyaratan
 
-## Dependencies
+- Docker Desktop
+- Git
+- Repository proyek
 
-- Python 3.10 atau 3.11 (PyLucene dibangun dengan JCC, versi 3.12 ke atas sering bermasalah karena `distutils` dihapus)
-- Java JDK 11 atau lebih baru
-- PyLucene 9.x atau 10.x (dibangun manual, tidak lewat pip)
-- Paket Python: `requests`, `beautifulsoup4`, `lxml`, `Sastrawi`, `tqdm`, `scikit-learn`, `pandas`, `numpy`, `matplotlib`, `ipywidgets`, `jupyter`
-
-Paket Python (selain PyLucene) dipasang oleh sel pertama notebook, dan daftarnya juga ada di `requirements.txt`.
-
-## Instalasi PyLucene
-
-PyLucene tidak bisa dipasang dengan `pip install`, dan di Google Colab sangat merepotkan. Pakai **salah satu** cara di bawah. Perintahnya adalah garis besar; kalau ada yang berbeda dengan file `INSTALL` di dalam tarball PyLucene, ikuti file `INSTALL` tersebut.
-
-### Cara A: WSL (Ubuntu) atau Linux
+### Clone Repository
 
 ```bash
-sudo apt update
-sudo apt install -y build-essential default-jdk ant python3-dev python3-venv python3-setuptools git
-export JAVA_HOME=$(dirname $(dirname $(readlink -f $(which javac))))
-
-# 1. virtual environment (pakai Python 3.10 atau 3.11)
-python3 -m venv ~/venv-lucene
-source ~/venv-lucene/bin/activate
-pip install --upgrade pip setuptools wheel
-
-# 2. unduh PyLucene dari https://lucene.apache.org/pylucene/ (pilih tarball terbaru), lalu
-tar xzf pylucene-*.tar.gz
-cd pylucene-*/
-
-# 3. bangun dan pasang JCC
-cd jcc
-JCC_JDK=$JAVA_HOME python setup.py build
-JCC_JDK=$JAVA_HOME python setup.py install
-cd ..
-
-# 4. edit Makefile: isi PREFIX_PYTHON (isi dengan $HOME/venv-lucene), ANT, PYTHON, JCC, NUM_FILES
-#    (contoh baris yang ada di komentar Makefile untuk Linux), lalu
-make
-make test
-make install
+git clone https://github.com/Fachraja/Information-Retrieval-ProjectKLP4.git
 ```
 
-Cek berhasil atau belum:
+Masuk ke folder proyek:
 
 ```bash
-python -c "import lucene; lucene.initVM(); print(lucene.VERSION)"
+cd Information-Retrieval-ProjectKLP4
 ```
 
-### Cara B: Docker
-
-Cari image PyLucene yang sudah jadi. Setahu kami `coady/pylucene` di Docker Hub, tapi cek dulu masih tersedia dan versinya.
+### Build Docker Image
 
 ```bash
-docker run -it --rm -v "$PWD":/work -w /work -p 8888:8888 coady/pylucene bash
-pip install jupyter requests beautifulsoup4 lxml Sastrawi tqdm scikit-learn pandas numpy matplotlib ipywidgets
+docker build -t resep-nusantara .
 ```
 
-### Cara C: Elasticsearch
-
-Alternatif resmi dari soal, tetapi kode bagian 9 sampai 15 di notebook ini ditulis untuk PyLucene, jadi pindah ke Elasticsearch berarti menulis ulang bagian tersebut.
-
-## Cara menjalankan notebook
-
-Jalankan Jupyter **dari environment yang berisi PyLucene**, supaya kernel notebook memakai Python yang sama.
+### Menjalankan Streamlit
 
 ```bash
-source ~/venv-lucene/bin/activate
-pip install jupyter ipykernel
-python -m ipykernel install --user --name pylucene --display-name "Python (PyLucene)"
-jupyter lab
+docker run -d --name resep-app -p 8501:8501 -v "${PWD}:/work" -w /work --entrypoint streamlit resep-nusantara run app.py --server.address=0.0.0.0
 ```
 
-Buka `UAS_Search_Engine_Resep_Nusantara.ipynb`, lalu pilih kernel **Python (PyLucene)**.
+Buka aplikasi melalui browser:
 
-### Jalur 1: dari awal (crawling sendiri)
+```text
+http://localhost:8501
+```
 
-1. Jalankan sel bagian 1 sampai 8 secara berurutan. Crawling memakan waktu sekitar 5 sampai 10 menit dan hasilnya disimpan bertahap di folder `data/`, jadi kalau terputus cukup jalankan ulang selnya (akan melanjutkan dari cache).
-2. Lanjut ke bagian 9 sampai 15.
+Jika container sudah pernah dibuat, jalankan kembali menggunakan:
 
-### Jalur 2: memakai korpus yang sudah ada (tidak perlu crawling ulang)
+```bash
+docker start resep-app
+```
 
-Pakai jalur ini kalau satu anggota sudah melakukan crawling dan membagikan folder `data/`.
+Untuk menghentikan aplikasi:
 
-1. Salin folder `data/` ke folder yang sama dengan notebook.
-2. Jalankan hanya sel berikut, berurutan:
-   - sel `%pip install` (bagian awal)
-   - sel impor (sel kode kedua)
-   - sel konfigurasi di bagian 1 (mendefinisikan `DATA_DIR`)
-   - sel `%%writefile preprocess.py` di bagian 6
-3. Lanjut jalankan dari bagian 9 sampai 15.
+```bash
+docker stop resep-app
+```
 
-Dengan jalur ini bagian 7 dan 8 (duplicate checking dan simpan korpus) tidak ikut dijalankan, jadi pastikan `data/` yang dibagikan sudah berisi `korpus_mentah.json`, `korpus_bersih.json`, dan file duplicate report.
+## 9. Evaluasi Sistem
 
-### Langkah manual penilaian relevansi (bagian 14)
+Evaluasi menggunakan beberapa metrik:
 
-Notebook akan berhenti di sel hitung evaluasi sampai penilaian diisi. Ini disengaja karena soal mewajibkan judgment manual.
+- Precision@10 (P@10)
+- Recall
+- F1-Score
+- Mean Average Precision (MAP)
 
-1. Jalankan sel pembuat pool. Hasilnya `evaluasi/qrels_form.csv`.
-2. Buka file itu di Excel atau LibreOffice, bagi barisnya ke 4 anggota, lalu isi kolom `relevan` dengan `1` (resep sesuai maksud query) atau `0`. Nilai berdasarkan isi resep, bukan urutan atau skor.
-3. Simpan sebagai CSV (jangan ubah nama kolom), lalu jalankan sel hitung evaluasi.
+Penilaian relevansi dokumen dilakukan secara manual melalui file qrels. Hasil evaluasi kemudian disimpan ke `evaluasi/hasil_evaluasi.csv` dan ditampilkan pada aplikasi.
 
-Sel pembuat pool tidak akan menimpa form yang sudah ada. Jangan mengubah `TIMPA_FORM` menjadi `True` kalau form sudah mulai diisi.
+Catatan: Recall dihitung berdasarkan dokumen relevan hasil pooling, bukan seluruh dokumen dalam korpus.
 
-Periksa juga `QUERY_UJI` di bagian 14. Query yang tidak punya dokumen relevan di korpus akan dilewati dengan peringatan, jadi ganti dengan query lain sebelum membuat form.
+## 10. Keterbatasan Proyek
 
-## Cara menjalankan search engine
+Beberapa keterbatasan yang masih terdapat pada pengembangan sistem:
 
-Setelah bagian 9 sampai 10 selesai (indeks terbentuk), jalankan sel bagian 15. Muncul antarmuka:
+1. Jumlah korpus saat ini sebanyak 476 resep unik, sehingga belum memenuhi target minimal 500 dokumen.
+2. Proses crawling dapat mengalami kendala akses dari situs sumber.
+3. Kualitas informasi resep bergantung pada hasil ekstraksi halaman sumber.
+4. Penilaian relevansi masih membutuhkan proses manual.
+5. Hasil evaluasi bergantung pada kelengkapan dan ketepatan penilaian qrels.
 
-1. Ketik query, misalnya `rendang daging sapi`.
-2. Pilih metode: BM25, LM Dirichlet, atau BM25 baseline (StandardAnalyzer).
-3. Centang query expansion kalau ingin memakai sinonim (hanya berlaku untuk metode custom).
-4. Klik **Cari**. Hasil menampilkan peringkat, judul yang bisa diklik ke sumber, skor, sumber, dan potongan isi dengan kata query di-highlight.
+## 11. Kesimpulan
 
-## Contoh query dan hasil
+Proyek ini menghasilkan aplikasi mesin pencari resep masakan Nusantara dengan memanfaatkan Apache Lucene dan Streamlit. Sistem telah menerapkan preprocessing teks, indexing, beberapa metode retrieval, query expansion, relevance feedback, serta tampilan evaluasi.
 
-(Isi bagian ini setelah notebook dijalankan di korpus asli: tempel 2 sampai 3 contoh query beserta 3 hasil teratas dari tiap metode, dan screenshot antarmuka.)
-
-## Hasil evaluasi
-
-(Tempel tabel dari `evaluasi/hasil_evaluasi.csv` setelah penilaian selesai.)
-
-| Konfigurasi | P@10 | Recall | F1 | MAP |
-|---|---|---|---|---|
-| BM25 + custom | | | | |
-| LM Dirichlet + custom | | | | |
-| BM25 + StandardAnalyzer (baseline) | | | | |
-| BM25 + custom + sinonim | | | | |
-
-Catatan metode: P, Recall, dan F1 dihitung pada top-10, MAP pada top-15. Recall dihitung terhadap dokumen relevan hasil pooling (gabungan top-15 semua konfigurasi), bukan seluruh korpus.
-
-## Masalah yang sering muncul
-
-| Gejala | Penyebab dan solusi |
-|---|---|
-| `ImportError: PyLucene belum terpasang` | Kernel notebook bukan yang berisi PyLucene. Pilih kernel **Python (PyLucene)** dan restart. |
-| `FileNotFoundError: data/korpus_mentah.json` | Bagian 8 belum dijalankan atau folder `data/` belum disalin ke folder notebook. |
-| `ModuleNotFoundError: preprocess` | Sel `%%writefile preprocess.py` (bagian 6) belum dijalankan. |
-| `Masih ada N baris belum dinilai` | Kolom `relevan` di `qrels_form.csv` belum terisi 0 atau 1 seluruhnya. |
-| Widget bagian 15 tidak muncul | Jalankan `pip install ipywidgets`, lalu restart kernel. Di JupyterLab lama mungkin perlu `jupyter labextension install @jupyter-widgets/jupyterlab-manager`. |
-| Hasil indeks terasa lama (tidak berubah) | Setelah mengubah `preprocess.py` atau korpus, jalankan ulang bagian 8, lalu sel indexing di bagian 10. |
-| Crawling terputus atau kena blokir (403) | Naikkan `DELAY` di bagian 1 dan jalankan ulang sel crawling. Hormati server, jangan menaikkan `MAX_WORKERS`. |
-
-## Catatan desain
-
-- **Preprocessing identik untuk indexing dan query.** Token hasil `preprocess.py` diindeks dengan `WhitespaceAnalyzer`, dan query diproses fungsi yang sama.
-- **Dua model dari kelas similarity berbeda:** `BM25Similarity` ($k_1=1.2$, $b=0.75$) dan `LMDirichletSimilarity` ($\mu=250$, lebih kecil dari bawaan Lucene karena dokumen resep pendek).
-- **Rocchio** memakai term vector dari indeks Lucene, dengan $\alpha=1.0$, $\beta=0.75$, $\gamma=0.15$.
-- **Korpus** diperoleh mandiri lewat crawling (bukan dataset siap pakai), dengan pemeriksaan duplikat tiga lapis: URL, hash isi, dan kemiripan TF-IDF cosine dengan ambang 95%.
+Pengembangan selanjutnya dapat difokuskan pada penambahan jumlah korpus, peningkatan kualitas hasil crawling, dan penyempurnaan evaluasi agar hasil pencarian semakin baik.
